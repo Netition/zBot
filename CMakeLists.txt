@@ -15,10 +15,17 @@ file(GLOB SOURCES
     src/recordmanager.cpp
     src/speedhackaudio.cpp
     # src/clickbetweenframescompat.cpp
-    src/zClickbot/clickbot.cpp
-    src/zKeyChecker/keychecker.cpp 
     # src/zPracticeMode/practicemode.cpp
 )
+
+foreach(optional_source
+    src/zClickbot/clickbot.cpp
+    src/zKeyChecker/keychecker.cpp
+)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${optional_source}")
+        list(APPEND SOURCES "${CMAKE_CURRENT_SOURCE_DIR}/${optional_source}")
+    endif()
+endforeach()
 
 add_library(${PROJECT_NAME} SHARED ${SOURCES})
 
